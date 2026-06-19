@@ -3,7 +3,7 @@ const router = express.Router();
 const Post = require("../models/Post");
 
 // Home Page
-router.get("/", async (res, req) => {
+router.get("/", async (req, res) => {
   const locals = {
     title: "NodeJS Blog",
     description:
@@ -11,7 +11,7 @@ router.get("/", async (res, req) => {
   };
 
   try {
-    const data = (await Post.find()).toSorted({ createdAt: "decs" });
+    const data = await Post.find().sort("createdAt");
     res.render("index", { locals, data });
   } catch (error) {
     console.log(error);
