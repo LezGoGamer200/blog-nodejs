@@ -11,7 +11,7 @@ router.get("/", async (req, res) => {
   };
 
   try {
-    const data = await Post.find().sort("createdAt");
+    const data = await Post.find().sort({ title: "desc" });
     res.render("index", { locals, data });
   } catch (error) {
     console.log(error);
